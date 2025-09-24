@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+/// Pantalla para agregar un nuevo producto a la lista de compras.
 class AddItemScreen extends StatefulWidget {
   const AddItemScreen({super.key});
 
@@ -10,12 +11,15 @@ class AddItemScreen extends StatefulWidget {
 }
 
 class _AddItemScreenState extends State<AddItemScreen> {
+  // Controladores para los campos de texto
   final nameCtrl = TextEditingController();
   final qtyCtrl = TextEditingController();
   final customUnitCtrl = TextEditingController();
 
+  // Unidad seleccionada en el dropdown
   String? selectedUnit;
 
+  // Unidades de medida predefinidas
   final List<String> predefinedUnits = [
     "Unidades",
     "Kilos",
@@ -26,6 +30,8 @@ class _AddItemScreenState extends State<AddItemScreen> {
     "Cajas",
   ];
 
+  /// Guarda el producto en Firestore.
+  /// Si la unidad seleccionada es "Otro", toma el valor del campo adicional.
   Future<void> saveItem() async {
     final user = FirebaseAuth.instance.currentUser;
 
@@ -38,11 +44,12 @@ class _AddItemScreenState extends State<AddItemScreen> {
       "userId": user!.uid,
       "itemName": nameCtrl.text.trim(),
       "quantity": int.tryParse(qtyCtrl.text) ?? 1,
-      "unit": unit, // <-- ahora guardamos la unidad
+      "unit": unit, // Guardamos la unidad seleccionada o personalizada
       "isDone": false,
       "createdAt": DateTime.now(),
     });
 
+    // Regresa a la pantalla anterior
     Navigator.pop(context);
   }
 
@@ -54,12 +61,14 @@ class _AddItemScreenState extends State<AddItemScreen> {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
+            // Campo para el nombre del producto
             TextField(
               controller: nameCtrl,
               decoration: const InputDecoration(
                 labelText: "Nombre del producto",
               ),
             ),
+            // Campo para la cantidad
             TextField(
               controller: qtyCtrl,
               keyboardType: TextInputType.number,
@@ -67,7 +76,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
             ),
             const SizedBox(height: 16),
 
-            // Dropdown de unidades
+            // Dropdown para seleccionar la unidad de medida
             DropdownButtonFormField<String>(
               value: selectedUnit,
               decoration: const InputDecoration(labelText: "Unidad de medida"),
@@ -87,7 +96,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
               },
             ),
 
-            // Campo adicional si escoge "Otro"
+            // Campo adicional si escoge "Otro" como unidad
             if (selectedUnit == "Otro")
               TextField(
                 controller: customUnitCtrl,
@@ -97,6 +106,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
               ),
 
             const SizedBox(height: 20),
+            // Botón para guardar el producto
             ElevatedButton(onPressed: saveItem, child: const Text("Guardar")),
           ],
         ),

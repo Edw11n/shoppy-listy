@@ -4,17 +4,10 @@ import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
 import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, kIsWeb, TargetPlatform;
 
-/// Default [FirebaseOptions] for use with your Firebase apps.
-///
-/// Example:
-/// ```dart
-/// import 'firebase_options.dart';
-/// // ...
-/// await Firebase.initializeApp(
-///   options: DefaultFirebaseOptions.currentPlatform,
-/// );
-/// ```
+/// Clase que contiene las opciones de configuración de Firebase para cada plataforma.
+/// Utiliza la opción adecuada según la plataforma en la que se ejecuta la app.
 class DefaultFirebaseOptions {
+  /// Obtiene las opciones de Firebase para la plataforma actual.
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
       return web;
@@ -40,6 +33,7 @@ class DefaultFirebaseOptions {
     }
   }
 
+  // Configuración para Web
   static const FirebaseOptions web = FirebaseOptions(
     apiKey: 'AIzaSyD5SvzJaQcm4FNW_hn5pNGRpHqDP9zlKSU',
     appId: '1:99554879500:web:a0175efdbed88e7c05a629',
@@ -50,6 +44,7 @@ class DefaultFirebaseOptions {
     measurementId: 'G-82VTDJWZJG',
   );
 
+  // Configuración para Android
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyCBpgiA7MHyZnzYeMWeE2evoN5HaAF-UBE',
     appId: '1:99554879500:android:021b5de4a0a1445605a629',
@@ -58,6 +53,7 @@ class DefaultFirebaseOptions {
     storageBucket: 'shoppy-listy.firebasestorage.app',
   );
 
+  // Configuración para iOS
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyDutgUd7sscEFRmiQkV6xrGFagFK7SiXY4',
     appId: '1:99554879500:ios:450057c29473c8de05a629',
@@ -67,6 +63,7 @@ class DefaultFirebaseOptions {
     iosBundleId: 'com.example.shoppyList',
   );
 
+  // Configuración para macOS
   static const FirebaseOptions macos = FirebaseOptions(
     apiKey: 'AIzaSyDutgUd7sscEFRmiQkV6xrGFagFK7SiXY4',
     appId: '1:99554879500:ios:450057c29473c8de05a629',
@@ -76,6 +73,7 @@ class DefaultFirebaseOptions {
     iosBundleId: 'com.example.shoppyList',
   );
 
+  // Configuración para Windows
   static const FirebaseOptions windows = FirebaseOptions(
     apiKey: 'AIzaSyD5SvzJaQcm4FNW_hn5pNGRpHqDP9zlKSU',
     appId: '1:99554879500:web:b78b66a37957418405a629',
@@ -85,5 +83,4 @@ class DefaultFirebaseOptions {
     storageBucket: 'shoppy-listy.firebasestorage.app',
     measurementId: 'G-JQFERK3VLG',
   );
-
 }

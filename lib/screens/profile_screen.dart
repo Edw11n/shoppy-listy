@@ -4,6 +4,8 @@ import 'package:provider/provider.dart';
 import '../providers/theme_provider.dart';
 import 'login_screen.dart';
 
+/// Pantalla de perfil del usuario.
+/// Permite ver el email, cambiar el tema y cerrar sesión.
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
@@ -18,8 +20,10 @@ class ProfileScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Muestra el email del usuario
             Text("Usuario: ${user?.email ?? 'Anónimo'}"),
             const SizedBox(height: 20),
+            // Switch para cambiar entre tema claro y oscuro
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -36,6 +40,7 @@ class ProfileScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 20),
+            // Botón para cerrar sesión
             ElevatedButton(
               onPressed: () async {
                 await FirebaseAuth.instance.signOut();

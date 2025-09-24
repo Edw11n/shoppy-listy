@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
+/// Pantalla para registrar un nuevo usuario con email y contraseña.
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
 
@@ -9,9 +10,11 @@ class RegisterScreen extends StatefulWidget {
 }
 
 class _RegisterScreenState extends State<RegisterScreen> {
+  // Controladores para los campos de texto
   final emailCtrl = TextEditingController();
   final passCtrl = TextEditingController();
 
+  /// Realiza el registro del usuario en Firebase Auth
   Future<void> register() async {
     try {
       await FirebaseAuth.instance.createUserWithEmailAndPassword(
@@ -22,6 +25,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         Navigator.pop(context); // vuelve al login
       }
     } on FirebaseAuthException catch (e) {
+      // Manejo de errores específicos de Firebase
       String msg;
       switch (e.code) {
         case 'weak-password':
@@ -42,6 +46,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         ).showSnackBar(SnackBar(content: Text(msg)));
       }
     } catch (e) {
+      // Manejo de errores inesperados
       if (mounted) {
         ScaffoldMessenger.of(
           context,
@@ -58,16 +63,19 @@ class _RegisterScreenState extends State<RegisterScreen> {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
+            // Campo para email
             TextField(
               controller: emailCtrl,
               decoration: const InputDecoration(labelText: "Email"),
             ),
+            // Campo para contraseña
             TextField(
               controller: passCtrl,
               obscureText: true,
               decoration: const InputDecoration(labelText: "Contraseña"),
             ),
             const SizedBox(height: 20),
+            // Botón para registrar
             ElevatedButton(onPressed: register, child: const Text("Registrar")),
           ],
         ),

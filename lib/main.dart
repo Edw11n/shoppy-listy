@@ -5,12 +5,16 @@ import 'providers/theme_provider.dart';
 import 'screens/splash_screen.dart';
 import 'firebase_options.dart';
 
+/// Punto de entrada principal de la aplicación.
+/// Inicializa Firebase y ejecuta la app.
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(const MyApp());
 }
 
+/// Widget principal de la aplicación.
+/// Configura el proveedor de tema y la pantalla inicial.
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 

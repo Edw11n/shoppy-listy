@@ -4,15 +4,19 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'add_item_screen.dart';
 import 'profile_screen.dart';
 
+/// Pantalla principal que muestra la lista de compras del usuario.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
+  // Nombre de la colección en Firestore
   static const String collectionName = 'shoppingLists';
 
   @override
   Widget build(BuildContext context) {
+    // Obtiene el usuario autenticado actual
     final user = FirebaseAuth.instance.currentUser;
     if (user == null) {
+      // Si no hay usuario autenticado, muestra un mensaje
       return const Scaffold(
         body: Center(child: Text('Usuario no autenticado')),
       );
@@ -22,6 +26,7 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text("Lista de Compras"),
         actions: [
+          // Botón para ir al perfil del usuario
           IconButton(
             icon: const Icon(Icons.person),
             onPressed: () {
@@ -33,6 +38,7 @@ class HomeScreen extends StatelessWidget {
           ),
         ],
       ),
+      // StreamBuilder para escuchar los cambios en la colección de productos
       body: StreamBuilder<QuerySnapshot>(
         stream: FirebaseFirestore.instance
             .collection(collectionName)
@@ -40,18 +46,22 @@ class HomeScreen extends StatelessWidget {
             .orderBy("createdAt", descending: true)
             .snapshots(),
         builder: (context, snapshot) {
+          // Muestra un indicador de carga mientras se obtienen los datos
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator());
           }
+          // Muestra un mensaje si ocurre un error
           if (snapshot.hasError) {
             return Center(child: Text("Error: ${snapshot.error}"));
           }
+          // Muestra un mensaje si no hay productos
           if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
             return const Center(child: Text("No hay productos aún"));
           }
 
           final items = snapshot.data!.docs;
 
+          // Lista de productos con separación entre cada uno
           return ListView.separated(
             itemCount: items.length,
             separatorBuilder: (_, __) => const Divider(height: 1),
@@ -63,6 +73,7 @@ class HomeScreen extends StatelessWidget {
               final quantity = data['quantity'] ?? '';
               final unit = (data['unit'] ?? '').toString();
 
+              // Widget para eliminar el producto deslizando
               return Dismissible(
                 key: Key(doc.id),
                 direction: DismissDirection.endToStart,
@@ -72,6 +83,7 @@ class HomeScreen extends StatelessWidget {
                   padding: const EdgeInsets.only(right: 16),
                   child: const Icon(Icons.delete, color: Colors.white),
                 ),
+                // Diálogo de confirmación antes de eliminar
                 confirmDismiss: (direction) async {
                   return await showDialog<bool>(
                         context: context,
@@ -92,6 +104,7 @@ class HomeScreen extends StatelessWidget {
                       ) ??
                       false;
                 },
+                // Elimina el producto de Firestore
                 onDismissed: (_) async {
                   try {
                     await FirebaseFirestore.instance
@@ -108,6 +121,7 @@ class HomeScreen extends StatelessWidget {
                     );
                   }
                 },
+                // Muestra la información del producto
                 child: ListTile(
                   title: Text(itemName),
                   subtitle: Text(
@@ -115,6 +129,7 @@ class HomeScreen extends StatelessWidget {
                         ? "Cantidad: $quantity $unit"
                         : "Cantidad: $quantity",
                   ),
+                  // Checkbox para marcar como comprado/no comprado
                   trailing: Checkbox(
                     value: isDone,
                     onChanged: (bool? val) async {
@@ -137,6 +152,7 @@ class HomeScreen extends StatelessWidget {
           );
         },
       ),
+      // Botón flotante para agregar un nuevo producto
       floatingActionButton: FloatingActionButton(
         child: const Icon(Icons.add),
         onPressed: () {
